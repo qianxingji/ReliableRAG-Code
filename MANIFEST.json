@@ -1,6 +1,6 @@
 {
-  "schema_version": 3,
-  "status": "PUBLIC_HEAD_REFIT_AND_NUMERIC_REPRODUCTION_RELEASE",
+  "schema_version": 4,
+  "status": "PUBLIC_QWEN_REPRODUCTION_PLUS_PROSPECTIVE_MISTRAL_REPLAY_CODE",
   "project_license": "Apache-2.0",
   "repository_name": "ReliableRAG-Code",
   "files": [
@@ -77,6 +77,12 @@
       "class": "documentation_or_aggregate"
     },
     {
+      "path": "docs/MISTRAL_REPRODUCIBILITY_CANDIDATE.md",
+      "size_bytes": 1789,
+      "sha256": "c85f39f35c069d3b666276cd764005baa3d246a2ce6303be0587bc489d26c1ab",
+      "class": "documentation_or_aggregate"
+    },
+    {
       "path": "docs/REPRODUCIBILITY.md",
       "size_bytes": 3083,
       "sha256": "f9192bfe1a888a560741df4f67e7ae8f31db5a6c3b964ee898d53c77d7233206",
@@ -149,6 +155,48 @@
       "class": "project_code"
     },
     {
+      "path": "scripts/empirical_analysis_storage.py",
+      "size_bytes": 2211,
+      "sha256": "2928eca087be69fc9e9b1800b32c86785dca238570a921a3d9cffc38ebd5dacb",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/empirical_runtime_contract.py",
+      "size_bytes": 2748,
+      "sha256": "49130a1bf17f0774da4d76834911308e23b18dc724f9507924f97153e4d0925e",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/mistral_test_analysis_math.py",
+      "size_bytes": 18597,
+      "sha256": "5195eacf50a1512dc4e25b9edd3125d5def316dc2f2ac36ac85712729d1b7628",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/replay_mistral_public_actions.py",
+      "size_bytes": 8350,
+      "sha256": "1c4715df4fe2456764baa768c43a390e61660df4ffc88b5e0e25c647f1cb8baa",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/replay_mistral_public_all.py",
+      "size_bytes": 1406,
+      "sha256": "8f384b4793df776be3376d1ed842bd843dfb9e86cb14351b2ef7b0282744d152",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/replay_mistral_public_analysis.py",
+      "size_bytes": 8671,
+      "sha256": "fe70f7f230d0067ba966cac73377f401021c3597e36b6b388193692ee4199b44",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/replay_mistral_public_tuning.py",
+      "size_bytes": 10109,
+      "sha256": "4ce4ae749ebee527c943268ae598fd9c7d049596e26e48b4423bd8922159076c",
+      "class": "project_code"
+    },
+    {
       "path": "scripts/reproduce_all.py",
       "size_bytes": 716,
       "sha256": "a7658635cead755ff2f01c56a81f96c1ce9453d94b4224d0100d07cb8684797b",
@@ -203,6 +251,18 @@
       "class": "project_code"
     },
     {
+      "path": "src/arbitration/reader_development_tuning.py",
+      "size_bytes": 17965,
+      "sha256": "ddb668c1d92074e36f13e30a31fffb503a3b1b024c287ec33c0ed0c96869bdda",
+      "class": "project_code"
+    },
+    {
+      "path": "src/arbitration/reader_test_prediction.py",
+      "size_bytes": 12015,
+      "sha256": "48f2c6b9a75f0041eb64833231ac7cd04e0a751c4a9856f90a92285f35849771",
+      "class": "project_code"
+    },
+    {
       "path": "src/evaluation/__init__.py",
       "size_bytes": 240,
       "sha256": "d53aa5061824f99aa116be512193cbd46a118bd1801e4483bb69e6ea39078933",
@@ -242,6 +302,12 @@
       "path": "src/verification/gbv_nli.py",
       "size_bytes": 9080,
       "sha256": "b39650484adcb13d8f0c9764108fd7a103ed6bd0c2fb633c78a59b160a81ebfb",
+      "class": "project_code"
+    },
+    {
+      "path": "tests/test_mistral_public_replay_candidate.py",
+      "size_bytes": 4472,
+      "sha256": "af85fdac8b288320a80b03c6a4fd22d12e6995b88379dbce093fcb306e35fd16",
       "class": "project_code"
     },
     {
