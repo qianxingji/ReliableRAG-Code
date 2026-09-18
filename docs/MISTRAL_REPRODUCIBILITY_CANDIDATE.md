@@ -11,6 +11,36 @@ The future text-free Mistral bundle must provide:
 
 The anonymous IDs preserve the private IDs' dataset-local lexicographic order. This retains canonical input order, score-tie behavior, question-group order and bootstrap strata without publishing private identifiers. The explicit `cv_fold` field preserves the original private-ID-derived development folds.
 
+The prospective exporter is also result-independent. It refuses to create a bundle
+unless the development tuning client acceptance, one-time formal-test completion,
+post-test client audit, and prospective interpretation lock all pass and bind one
+another. It validates every producer manifest and independent validation before
+reading numeric rows. Private sample IDs, answer text, benchmark text, retrieved
+passages, paths, diagnostics, tracebacks, and private fold hashes are not released.
+The complete private failure index is retained by hash; the public ledger includes
+one redacted entry per indexed failure.
+
+After those gates exist, create the bundle with:
+
+```bash
+python scripts/build_mistral_public_reproduction_bundle.py \
+  --development-root <accepted-development-root> \
+  --development-client-acceptance <development-client-acceptance.json> \
+  --test-root <accepted-formal-test-root> \
+  --formal-completion <formal-completion.json> \
+  --client-audit <post-test-client-audit.json> \
+  --interpretation-lock <prospective-interpretation-lock.json> \
+  --failure-index <complete-private-failure-index.json> \
+  --output <new-public-bundle-directory> \
+  --failure-output <new-local-failure-record.json>
+```
+
+The output directory must not already exist. The exporter regenerates explicit folds,
+joins only numeric outcomes, copies the independently validated analysis artifacts,
+seals exact recursive hashes, and runs all three public replay stages before making
+the output directory visible. A failed build leaves the staging directory and a local
+failure record for audit.
+
 Once the accepted bundle exists, run the three stages in order:
 
 ```bash

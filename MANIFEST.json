@@ -41,30 +41,6 @@
       "class": "documentation_or_aggregate"
     },
     {
-      "path": "LICENSE",
-      "size_bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "class": "documentation_or_aggregate"
-    },
-    {
-      "path": "LICENSE_SCOPE.md",
-      "size_bytes": 729,
-      "sha256": "313db5ad23bfcb1685b5c7df862b5a8acbdf886f6b2cb29b58f8066e0564e2e5",
-      "class": "documentation_or_aggregate"
-    },
-    {
-      "path": "README.md",
-      "size_bytes": 5579,
-      "sha256": "043588f40e90fbf68b01ba14a589227a4843b7df9b3a8b762144b8d3116a3816",
-      "class": "documentation_or_aggregate"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "size_bytes": 4906,
-      "sha256": "7186c75204c5289455fbbb38b60f5196c1a6e797827aa1a39b5e6703f6885c01",
-      "class": "documentation_or_aggregate"
-    },
-    {
       "path": "docs/CLAIM_EVIDENCE_SUMMARY.md",
       "size_bytes": 3150,
       "sha256": "25ef4c154f27021bdd37508a4258e712eb8c8367730f6545c3c6d35ce84c3d92",
@@ -78,14 +54,26 @@
     },
     {
       "path": "docs/MISTRAL_REPRODUCIBILITY_CANDIDATE.md",
-      "size_bytes": 1788,
-      "sha256": "0268ac849878ad773fb9e8d51f5276c2c84ed7f1c1f29dd09e0390a27ea6b021",
+      "size_bytes": 3378,
+      "sha256": "c22b397e8a03cadd95e93789ecf3b3ca6677c9721035fe9a8898c5dab171868c",
       "class": "documentation_or_aggregate"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
       "size_bytes": 3083,
       "sha256": "f9192bfe1a888a560741df4f67e7ae8f31db5a6c3b964ee898d53c77d7233206",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "LICENSE_SCOPE.md",
+      "size_bytes": 729,
+      "sha256": "313db5ad23bfcb1685b5c7df862b5a8acbdf886f6b2cb29b58f8066e0564e2e5",
       "class": "documentation_or_aggregate"
     },
     {
@@ -137,6 +125,12 @@
       "class": "project_code"
     },
     {
+      "path": "README.md",
+      "size_bytes": 5579,
+      "sha256": "043588f40e90fbf68b01ba14a589227a4843b7df9b3a8b762144b8d3116a3816",
+      "class": "documentation_or_aggregate"
+    },
+    {
       "path": "requirements-lock.txt",
       "size_bytes": 101,
       "sha256": "30428208ea3a9b7c8ffd75c19a26d3ce9da7be4c73af8a68fa35d50b1654121c",
@@ -146,6 +140,12 @@
       "path": "requirements.txt",
       "size_bytes": 51,
       "sha256": "bc99b5ad47f068a9095f4316507bfec1cc0a2f4ca5dccaccf4a74936c07008f7",
+      "class": "project_code"
+    },
+    {
+      "path": "scripts/build_mistral_public_reproduction_bundle.py",
+      "size_bytes": 34411,
+      "sha256": "5e78323343b11a4827928f5a207e6a920cf76203ed22d0d1c818695fb12ce85f",
       "class": "project_code"
     },
     {
@@ -305,6 +305,12 @@
       "class": "project_code"
     },
     {
+      "path": "tests/test_mistral_public_bundle_exporter.py",
+      "size_bytes": 6731,
+      "sha256": "8844d153ece20b7fd49c19cabda13504e705a83fa6a77f89e8f07ec831148b7e",
+      "class": "project_code"
+    },
+    {
       "path": "tests/test_mistral_public_replay_candidate.py",
       "size_bytes": 4471,
       "sha256": "f08c8b44651f930731c223aec8ccba990ffbc3973c5bf77a62aa3045be3b13b6",
@@ -315,6 +321,12 @@
       "size_bytes": 5036,
       "sha256": "9ec67feb79e60f4c094ca203ea4cfab7d3d2a66ed4b553197c31534d1516074e",
       "class": "project_code"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size_bytes": 4906,
+      "sha256": "7186c75204c5289455fbbb38b60f5196c1a6e797827aa1a39b5e6703f6885c01",
+      "class": "documentation_or_aggregate"
     }
   ],
   "excluded": [
