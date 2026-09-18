@@ -18,7 +18,9 @@ another. It validates every producer manifest and independent validation before
 reading numeric rows. Private sample IDs, answer text, benchmark text, retrieved
 passages, paths, diagnostics, tracebacks, and private fold hashes are not released.
 The complete private failure index is retained by hash; the public ledger includes
-one redacted entry per indexed failure.
+one redacted entry per indexed failure. Indexed evidence may be structured JSON or
+opaque artifacts such as nonempty stderr logs and superseded controller sources;
+only format, size, hashes, and redacted metadata are released.
 
 After those gates exist, create the bundle with:
 

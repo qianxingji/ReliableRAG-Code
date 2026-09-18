@@ -54,8 +54,8 @@
     },
     {
       "path": "docs/MISTRAL_REPRODUCIBILITY_CANDIDATE.md",
-      "size_bytes": 3378,
-      "sha256": "c22b397e8a03cadd95e93789ecf3b3ca6677c9721035fe9a8898c5dab171868c",
+      "size_bytes": 3565,
+      "sha256": "38f827b727fc17d053219bd924ee7e47d2d3596521308e7781449b7ed0a68f0e",
       "class": "documentation_or_aggregate"
     },
     {
@@ -144,8 +144,8 @@
     },
     {
       "path": "scripts/build_mistral_public_reproduction_bundle.py",
-      "size_bytes": 34411,
-      "sha256": "5e78323343b11a4827928f5a207e6a920cf76203ed22d0d1c818695fb12ce85f",
+      "size_bytes": 35251,
+      "sha256": "ad3521a57687e2630ae429159dee56de3660d01237400e8815c87cd087b2839a",
       "class": "project_code"
     },
     {
@@ -306,8 +306,8 @@
     },
     {
       "path": "tests/test_mistral_public_bundle_exporter.py",
-      "size_bytes": 6731,
-      "sha256": "8844d153ece20b7fd49c19cabda13504e705a83fa6a77f89e8f07ec831148b7e",
+      "size_bytes": 7809,
+      "sha256": "9489d81273468801bd761f833a49b73ed46f249dc585c87df5f1ceb33efc74ca",
       "class": "project_code"
     },
     {

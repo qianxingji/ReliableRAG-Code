@@ -436,12 +436,26 @@ def sanitized_failure_ledger(index_path: Path) -> dict:
         need(path.stat().st_size == record.get("size_bytes")
              and sha256(path) == record.get("sha256"),
              "FAILURE_INDEX_BINDING")
-        value = read_json(path)
+        # A complete private failure inventory also contains non-JSON evidence
+        # such as stderr logs and superseded controller sources.  Their bytes
+        # are authenticated by the private index, but their contents must not
+        # be copied into the public bundle.  JSON metadata is used only when it
+        # is available as a top-level object; malformed JSON is itself valid
+        # failure evidence and is therefore kept as an opaque hashed record.
+        value = {}
+        if path.suffix.lower() == ".json":
+            try:
+                candidate = json.loads(path.read_text(encoding="utf-8-sig"))
+                if type(candidate) is dict:
+                    value = candidate
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                value = {}
         diagnostic = value.get("diagnostic")
         rows.append({
             "failure_id": f"failure-{position:04d}",
             "source_size_bytes": path.stat().st_size,
             "source_sha256": sha256(path),
+            "source_format": path.suffix.lower().lstrip(".") or "none",
             "status": value.get("status"),
             "stage": value.get("stage"),
             "error_type": value.get("error_type"),

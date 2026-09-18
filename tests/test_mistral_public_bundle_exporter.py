@@ -140,6 +140,28 @@ class MistralPublicBundleExporterTests(unittest.TestCase):
             self.assertNotIn("private/path/id", text)
             self.assertTrue(ledger["failures"][0]["diagnostic_redacted"])
 
+    def test_failure_ledger_accepts_opaque_non_json_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            stderr = root / "controller.stderr.log"
+            stderr.write_text("private path and runtime traceback\n", encoding="utf-8")
+            index = root / "index.json"
+            index.write_text(json.dumps({
+                "status": "PASS_COMPLETE_MISTRAL_FAILURE_INDEX",
+                "files": [{
+                    "path": str(stderr),
+                    "size_bytes": stderr.stat().st_size,
+                    "sha256": exporter.sha256(stderr),
+                }],
+            }), encoding="utf-8")
+            ledger = exporter.sanitized_failure_ledger(index)
+            text = json.dumps(ledger)
+            self.assertEqual(ledger["failure_count"], 1)
+            self.assertEqual(ledger["failures"][0]["source_format"], "log")
+            self.assertIsNone(ledger["failures"][0]["status"])
+            self.assertNotIn(str(stderr), text)
+            self.assertNotIn("private path", text)
+
     def test_missing_gate_fails_before_any_bundle_output(self):
         with tempfile.TemporaryDirectory() as directory:
             missing = Path(directory) / "missing.json"
