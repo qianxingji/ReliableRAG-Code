@@ -24,8 +24,8 @@
     },
     {
       "path": "CITATION.cff",
-      "size_bytes": 444,
-      "sha256": "978a7c654873ee32c6f9939a023d09faf910c69643f86376e6e64b28e73b7ffa",
+      "size_bytes": 453,
+      "sha256": "f1e2deea9e3b86e7b66c3a5ed65a2949773cc40dca579de6b463edd841570c4a",
       "class": "documentation_or_aggregate"
     },
     {
@@ -54,8 +54,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 5579,
-      "sha256": "043588f40e90fbf68b01ba14a589227a4843b7df9b3a8b762144b8d3116a3816",
+      "size_bytes": 5593,
+      "sha256": "4b01b0eccdb770b5d8f14abbd202d7c15b7c77e80bd3210a0ccd75bdbf6dcd4b",
       "class": "documentation_or_aggregate"
     },
     {

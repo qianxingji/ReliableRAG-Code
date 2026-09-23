@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated manuscript."
-title: "ReliableRAG: Supervision-Matched Selection of Paired RAG Repairs"
+title: "ReliableRAG: Code for Selecting Between Original and Repaired RAG Answers"
 type: software
 authors:
   - family-names: Qian
