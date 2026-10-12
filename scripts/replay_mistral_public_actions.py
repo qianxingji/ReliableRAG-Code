@@ -1,6 +1,7 @@
 """Regenerate Mistral test scores and fixed-cap actions from public artifacts."""
 
 from __future__ import annotations
+import copy
 
 import argparse
 import hashlib
@@ -134,6 +135,35 @@ def to_prelabel(public_rows: Sequence[Mapping], *,
     return output
 
 
+def anonymous_model_role_bindings(results, development_rows):
+    """Bind role annotations to the actual anonymous eligible data, without fitting."""
+    from src.arbitration.reader_development_tuning import key_hash
+    keys = {'fit': set(), 'cal': set()}
+    positives = {'fit': 0, 'cal': 0}
+    for row in development_rows:
+        need(row['role'] in keys and type(row['eligible']) is bool, 'PUBLIC_DEVELOPMENT_ROLES')
+        if row['eligible']:
+            key = (row['dataset'], row['retriever'], row['question_group_id'])
+            need(key not in keys[row['role']], 'PUBLIC_ELIGIBLE_ROLE_UNIQUE')
+            keys[row['role']].add(key)
+            positives[row['role']] += int(row['a0_em'] == 0 and row['a1_em'] == 1)
+    hashes = {role: key_hash(values) for role, values in keys.items()}
+    bound = copy.deepcopy(results)
+    for method in METHODS:
+        for field in ('final_model', 'fixed_reference_model'):
+            model = bound[method][field]
+            for role in keys:
+                n = len(keys[role]); positive = positives[role]
+                need(model[role + '_rows'] == n
+                     and model[role + '_class_counts'] == [n - positive, positive],
+                     'PUBLIC_ELIGIBLE_ROLE_COUNTS')
+                name = role + '_keys_sha256'
+                need(model[name] in ('<PRIVATE_IDENTITY_BINDING>', hashes[role]),
+                     'PUBLIC_IDENTITY_METADATA_SCOPE')
+                model[name] = hashes[role]
+    return bound
+
+
 def run(bundle: Path, source_root: Path) -> dict:
     bundle = bundle.resolve(); source_root = source_root.resolve()
     verify_manifest(bundle)
@@ -148,8 +178,12 @@ def run(bundle: Path, source_root: Path) -> dict:
     sys.path.insert(0, str(source_root))
     try:
         prediction = importlib.import_module("src.arbitration.reader_test_prediction")
+        development = importlib.import_module("scripts.replay_mistral_public_tuning")
     finally:
         sys.path.pop(0)
+    development_rows = read_jsonl(bundle / "data/development_numeric_rows.jsonl")
+    development.assemble(development_rows)
+    tuning_results = anonymous_model_role_bindings(tuning_results, development_rows)
     sealed = prediction.score_and_allocate(prelabels, tuning_results)
     need(sealed["N_all"] == EXPECTED_ROWS and sealed["action_cap"] == ACTION_CAP,
          "REPLAY_COUNTS")
@@ -179,6 +213,7 @@ def run(bundle: Path, source_root: Path) -> dict:
         "action_cap": sealed["action_cap"],
         "scores_exact": True,
         "actions_exact": True,
+        "anonymous_role_hashes_derived_from_development_rows": True,
         "replacement_counts": sealed["replacement_counts"],
         "model_bindings": sealed["model_bindings"],
         "prediction_module_sha256": sha256(

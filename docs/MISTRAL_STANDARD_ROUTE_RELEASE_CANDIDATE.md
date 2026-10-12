@@ -47,3 +47,18 @@ All source/runtime/output failures and old records remain preserved. Building an
 replaying this local candidate does not publish it or grant Submission Ready status.
 The manuscript/public snapshot will be updated only after successful actual replay;
 final author/institutional approval and release review remain separate.
+
+
+## Anonymous model-role metadata recovery
+
+The first local export reached action replay but was refused because sanitized
+private role hashes were placeholders and the original scoring contract requires
+64-character hashes. The failed source, partial bundle and failure receipt are
+retained. A new operational adapter computes real fit/calibration hashes from the
+released anonymous eligible development keys and checks both role counts and
+Recovery class counts against every selected/fixed model. Only those identity
+annotations are rebound in memory. Coefficients, preprocessing, calibration and
+allocation mathematics remain unchanged. Original private hashes and published
+sanitized parameter records are not rewritten. The report labels the new anonymous
+role-hash scope explicitly; it is not authentication of the old private identities.
+All 18,000 score/action rows pass a diagnostic replay after this correction.

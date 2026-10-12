@@ -85,8 +85,8 @@
     {
       "path": "docs/MISTRAL_STANDARD_ROUTE_RELEASE_CANDIDATE.md",
       "class": "documentation_or_aggregate",
-      "size_bytes": 2984,
-      "sha256": "fcaf4e678b3f35028e8beff291fad8e56e5e9d61e63abc585b6b60e656b5dccd"
+      "size_bytes": 3908,
+      "sha256": "3999a7561540dfaaf440de6d283bc22a557b405434f004a84e69628212b159e6"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -192,8 +192,8 @@
     },
     {
       "path": "scripts/replay_mistral_public_actions.py",
-      "size_bytes": 8350,
-      "sha256": "1c4715df4fe2456764baa768c43a390e61660df4ffc88b5e0e25c647f1cb8baa",
+      "size_bytes": 10216,
+      "sha256": "ca6e01add85a9d68a3b68912a3081d0e52891d5b8a6dd53254ae862668a2cacc",
       "class": "project_code"
     },
     {
@@ -333,6 +333,12 @@
       "size_bytes": 4471,
       "sha256": "f08c8b44651f930731c223aec8ccba990ffbc3973c5bf77a62aa3045be3b13b6",
       "class": "project_code"
+    },
+    {
+      "path": "tests/test_mistral_public_role_bindings.py",
+      "class": "project_code",
+      "size_bytes": 2112,
+      "sha256": "6bf46f5da29331e01902a7685d0b33a20ecc3dc75abf8e0f36075b31378eb035"
     },
     {
       "path": "tests/test_mistral_standard_public_admission.py",
