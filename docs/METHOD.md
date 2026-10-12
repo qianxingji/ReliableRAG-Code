@@ -18,7 +18,7 @@ The GbV component assigns each branch the maximum entailment probability over it
 
 Raw HGB ranks directly by the frozen score. `HGB_ONLY_R` is a separate calibrated L2-logistic Recovery head using HGB, its missingness indicator, and retriever indicators. `HGB_GBV_R` adds the paired GbV margin and its missingness indicator. Neither current head refits historical HGB.
 
-The five current heads use `src/arbitration/empirical_contract.py` for the fixed development split, feature widths, Recovery target, and logistic settings. `src/arbitration/empirical_panel.py` filters each partition to eligible rows, derives imputation and standardization values from eligible fitting rows only, fits the L2-logistic base head, and fits a separate Platt logistic model on disjoint calibration logits. Missingness flags and retriever indicators are not standardized. The released procedure records partition, design, and target hashes.
+The five current Qwen heads use `src/arbitration/empirical_contract.py` for the fixed development split, feature widths, Recovery target, and logistic settings. `src/arbitration/empirical_panel.py` filters each partition to eligible rows, derives imputation and standardization values from eligible fitting rows only, fits the L2-logistic base head, and fits a separate Platt logistic model on disjoint calibration logits. Missingness flags and retriever indicators are not standardized. The released procedure records partition, design, and target hashes.
 The numerical fit uses 2,572 eligible rows (557 positive, 2,015 negative), and
 the disjoint Platt calibration uses 630 eligible rows (132 positive, 498
 negative). The released text-free development bundle and accepted parameter
@@ -27,3 +27,7 @@ the tested platforms without disclosing benchmark text or original sample
 identifiers. Model parameters use a fixed `1e-10` absolute/relative tolerance;
 design hashes, fit counts, iterations, and complete probe ranking remain exact
 checks.
+
+## Mistral reader-specific fitting
+
+The Mistral extension compares only HGB_GBV_R, HGB_ONLY_R and GBV_ONLY_R. It retains the same frozen historical HGB estimator, paired verifier, Recovery target and downstream feature widths7/5/5. It acquires new reader-conditioned features and independently fits heads rather than transferring Qwen coefficients. There are2903 eligible fit rows/681 calibration rows with670/130 Recovery positives. The eight-candidate C{0.01,0.1,1,10} x none/balanced grid uses three explicit question-group folds and pooled eligible validation log loss. Selected C is10/1/0.1, all unweighted; C1 is descriptive only. The public companion reconstructs all84 development fits exactly after anonymous identity-only annotations, all18000 scores/actions and all20000 bootstrap draws. Mistral uses its own actual runtime lock. The same known6000-question evaluation cohort and one rank-5 repair are retained. These facts do not establish unseen-question holdout, unchanged-head transfer, algorithm novelty or matched total historical label budgets.

@@ -36,8 +36,8 @@
     },
     {
       "path": "DATA.md",
-      "size_bytes": 3154,
-      "sha256": "160d7988b329e432396081600d4227a70369d843e3f549cbbfb39da68c1490fd",
+      "size_bytes": 3286,
+      "sha256": "6c5140f706e2103d921c2e1d4fe4e234aa26f2f8c7689f78adaf916ba34267c9",
       "class": "documentation_or_aggregate"
     },
     {
@@ -66,14 +66,14 @@
     },
     {
       "path": "docs/CLAIM_EVIDENCE_SUMMARY.md",
-      "size_bytes": 3314,
-      "sha256": "50886a7b407e37ebe4db98171fb6ad2cdb49e85e022b3b9e9aec4e244c8d8621",
+      "size_bytes": 5769,
+      "sha256": "5a3041a7eea317ea8a73776450498332b966b5670cbd1e95e70f76b1ae0f0eba",
       "class": "documentation_or_aggregate"
     },
     {
       "path": "docs/METHOD.md",
-      "size_bytes": 3206,
-      "sha256": "a807becebe81492b1f6a254498c4fba68a1bbbf5f3453ab0891c55121c2a9fb5",
+      "size_bytes": 4275,
+      "sha256": "bf2d5663d8787890c18666f66d0675ceab65e6e80dde2358fbe8b1f785d1813c",
       "class": "documentation_or_aggregate"
     },
     {
