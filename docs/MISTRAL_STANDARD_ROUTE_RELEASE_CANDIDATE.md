@@ -62,3 +62,15 @@ allocation mathematics remain unchanged. Original private hashes and published
 sanitized parameter records are not rewritten. The report labels the new anonymous
 role-hash scope explicitly; it is not authentication of the old private identities.
 All 18,000 score/action rows pass a diagnostic replay after this correction.
+
+
+## Stored JSON representation comparison
+
+The next attempt passed all public score/action checks but stopped at point-report
+comparison because nine cell identifiers were tuples in memory and arrays in
+stored JSON. The private accepted numeric values are unchanged. The new reporting
+comparison serializes both sides to the same canonical JSON domain. It introduces
+no rounding or numerical tolerance, and distinguishes booleans from numeric zero.
+Five scientific core files, every bootstrap draw and weight calculation, and the
+original scoring/allocation implementation remain byte-identical. Both failed
+bundles and source versions remain preserved in the private failure inventory.

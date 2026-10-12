@@ -85,8 +85,8 @@
     {
       "path": "docs/MISTRAL_STANDARD_ROUTE_RELEASE_CANDIDATE.md",
       "class": "documentation_or_aggregate",
-      "size_bytes": 3908,
-      "sha256": "3999a7561540dfaaf440de6d283bc22a557b405434f004a84e69628212b159e6"
+      "size_bytes": 4596,
+      "sha256": "c4981c789c7d2d44343f57becd1e90fc450d78b489cd8f47641737ca9b4c367f"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -204,8 +204,8 @@
     },
     {
       "path": "scripts/replay_mistral_public_analysis.py",
-      "size_bytes": 8671,
-      "sha256": "fe70f7f230d0067ba966cac73377f401021c3597e36b6b388193692ee4199b44",
+      "size_bytes": 9003,
+      "sha256": "f92b5579bb8b97b0140357dc45e5ac374830d0499332f5e4943b118bf07f76d8",
       "class": "project_code"
     },
     {
@@ -327,6 +327,12 @@
       "size_bytes": 7809,
       "sha256": "9489d81273468801bd761f833a49b73ed46f249dc585c87df5f1ceb33efc74ca",
       "class": "project_code"
+    },
+    {
+      "path": "tests/test_mistral_public_json_comparison.py",
+      "class": "project_code",
+      "size_bytes": 835,
+      "sha256": "4e2a7fdbb3b21c017d685f8ec7e56460adeeb4aab4e9386572f900521e218fef"
     },
     {
       "path": "tests/test_mistral_public_replay_candidate.py",

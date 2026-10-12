@@ -123,7 +123,11 @@ def split_public_rows(rows: Sequence[Mapping], *,
 
 
 def exact_json(left: object, right: object, label: str) -> None:
-    need(left == right, "NUMERIC_REPLAY_MISMATCH:" + label)
+    # Compare the stored JSON domain: tuples become arrays, without rounding
+    # or tolerating any numeric change. Booleans remain distinct from integers.
+    encode = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                      ensure_ascii=False, allow_nan=False)
+    need(encode(left) == encode(right), "NUMERIC_REPLAY_MISMATCH:" + label)
 
 
 def run(bundle: Path, source_root: Path) -> dict:
