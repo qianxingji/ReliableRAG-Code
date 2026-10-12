@@ -1,0 +1,27 @@
+{
+  "all_six_bound_child_exit_codes_zero": true,
+  "archive_sha256": "cb8b200d9c3da095a9a6c3cc9e69b79ff39984a1f0be0ca0bd2560e0feaa8669",
+  "bootstrap_draws_weights_intervals_exact": 20000,
+  "cas_q3_status": "NOT_READY",
+  "external_publication": false,
+  "historical_fit_time_authenticated": false,
+  "old_pythonpath_or_usersite_used": false,
+  "operator_launch_sha256": "8a46c23f021d5fdf73b4a19409513ce7dc3b559407da719c7eeae4b85e86b89c",
+  "packages": {
+    "cloudpickle": "3.1.2",
+    "joblib": "1.5.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "public_tests": 31,
+  "python": "3.10.6",
+  "repository_checks": 323,
+  "result_sha256": "7776a4fc7fd3eed8bc775746751290b9c6f24367eaaf304db9e2b3a13c588c36",
+  "same_host_windows_only": true,
+  "scientific_fits_replayed": 84,
+  "scores_actions_replayed": 18000,
+  "source_commit": "682a16c3bfc676e241bfdbed4458722079dd35d1",
+  "status": "PASS_CLIENT_FRESH_VENV_ARCHIVE_PUBLIC_NUMERIC_REPLAY"
+}

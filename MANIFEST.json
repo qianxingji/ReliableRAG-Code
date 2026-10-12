@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/MISTRAL_DELIVERY_RUNBOOK.md",
-      "size_bytes": 6171,
-      "sha256": "94c7b2580d23c5f7a4f7260da56285a31383ca9a780c249e43262ace77015321",
+      "size_bytes": 6913,
+      "sha256": "5ef05ab8b0b25dc229ada4aaac4a61d564fde55dac45d6f34a063db8987c8dbf",
       "class": "documentation_or_aggregate"
     },
     {
@@ -120,8 +120,14 @@
     },
     {
       "path": "outputs/mistral_reproduction_v1/DELIVERY_MANIFEST.json",
-      "size_bytes": 926,
-      "sha256": "34641f3222a1892d2eef34bad726dfb6002bd91e4590892f86177779a7d3eb01",
+      "size_bytes": 1150,
+      "sha256": "d9c7a39aca04c55f99c12f8aa40f099005c4a3e8eb717b4cd3b01271cd111917",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "outputs/mistral_reproduction_v1/FRESH_ENVIRONMENT_REPLAY_ACCEPTANCE.json",
+      "size_bytes": 1010,
+      "sha256": "77f94b94aa0d5c8c5ac0e8b9ed56d6521192ba0ca6744ca59dbb74619f1c7a96",
       "class": "documentation_or_aggregate"
     },
     {
