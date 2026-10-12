@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "status": "PUBLIC_QWEN_REPRODUCTION_PLUS_PROSPECTIVE_MISTRAL_REPLAY_CODE",
+  "status": "PUBLIC_QWEN_REPRODUCTION_AND_STANDARD_MISTRAL_REPLAY_CANDIDATE",
   "project_license": "Apache-2.0",
   "repository_name": "ReliableRAG-Code",
   "files": [
@@ -83,6 +83,12 @@
       "class": "documentation_or_aggregate"
     },
     {
+      "path": "docs/MISTRAL_STANDARD_ROUTE_RELEASE_CANDIDATE.md",
+      "class": "documentation_or_aggregate",
+      "size_bytes": 2984,
+      "sha256": "fcaf4e678b3f35028e8beff291fad8e56e5e9d61e63abc585b6b60e656b5dccd"
+    },
+    {
       "path": "docs/REPRODUCIBILITY.md",
       "size_bytes": 3083,
       "sha256": "f9192bfe1a888a560741df4f67e7ae8f31db5a6c3b964ee898d53c77d7233206",
@@ -150,8 +156,8 @@
     },
     {
       "path": "scripts/build_mistral_public_reproduction_bundle.py",
-      "size_bytes": 35251,
-      "sha256": "ad3521a57687e2630ae429159dee56de3660d01237400e8815c87cd087b2839a",
+      "size_bytes": 36144,
+      "sha256": "87677c62ff5c07582cadc983970d5cbcb227820b074f4a8334ae8b038ba480c3",
       "class": "project_code"
     },
     {
@@ -171,6 +177,12 @@
       "size_bytes": 2748,
       "sha256": "49130a1bf17f0774da4d76834911308e23b18dc724f9507924f97153e4d0925e",
       "class": "project_code"
+    },
+    {
+      "path": "scripts/mistral_standard_public_admission.py",
+      "class": "reproduction_code",
+      "size_bytes": 13330,
+      "sha256": "25af57111df44d36e208e1fdad98e215c10d10536a05ac2152f086dd4fca4bff"
     },
     {
       "path": "scripts/mistral_test_analysis_math.py",
@@ -321,6 +333,12 @@
       "size_bytes": 4471,
       "sha256": "f08c8b44651f930731c223aec8ccba990ffbc3973c5bf77a62aa3045be3b13b6",
       "class": "project_code"
+    },
+    {
+      "path": "tests/test_mistral_standard_public_admission.py",
+      "class": "reproduction_code",
+      "size_bytes": 4256,
+      "sha256": "7653d8139777113ff96a696469176ef51a1443db38161c3ea011a14c0ffefa2f"
     },
     {
       "path": "tests/test_public_core.py",

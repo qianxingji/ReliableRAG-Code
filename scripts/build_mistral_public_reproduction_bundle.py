@@ -534,7 +534,7 @@ def assert_text_release_safe(paths: Iterable[Path]) -> None:
 
 def build(args: argparse.Namespace) -> Path:
     development_root = args.development_root.resolve()
-    test_root = args.test_root.resolve()
+    test_root = args.test_root.resolve() if args.test_root else None
     output = args.output.resolve()
     need(not output.exists(), "OUTPUT_EXISTS")
     need(not args.failure_output.resolve().exists(), "FAILURE_OUTPUT_EXISTS")
@@ -544,72 +544,77 @@ def build(args: argparse.Namespace) -> Path:
     need(not subprocess.check_output(
         ["git", "status", "--porcelain"], cwd=ROOT, text=True,
     ).strip(), "PUBLIC_SOURCE_NOT_COMMITTED")
-    gates = validate_gates(
-        args.development_client_acceptance.resolve(),
-        args.formal_completion.resolve(),
-        args.client_audit.resolve(),
-        args.interpretation_lock.resolve(),
-    )
+    if getattr(args, 'standard_registry', None):
+        from scripts.mistral_standard_public_admission import load
+        gates, stages = load(args.standard_registry.resolve(), development_root,
+                             args.development_client_acceptance.resolve())
+    else:
+        gates = validate_gates(
+            args.development_client_acceptance.resolve(),
+            args.formal_completion.resolve(),
+            args.client_audit.resolve(),
+            args.interpretation_lock.resolve(),
+        )
 
-    stages = {
-        "development_prelabel": validate_stage(
-            development_root / "prelabel",
-            development_root / "prelabel_validation/VALIDATION.json",
-            "PASS_MISTRAL_DEVELOPMENT_PRELABEL_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_DEVELOPMENT_PRELABEL_FREEZE",
-            {"prelabel_rows_sha256": "PRELABEL_ROWS.jsonl"},
-        ),
-        "development_outcomes": validate_stage(
-            development_root / "development_outcomes",
-            development_root / "development_outcomes_validation/VALIDATION.json",
-            "PASS_MISTRAL_DEVELOPMENT_OUTCOMES_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_DEVELOPMENT_OUTCOMES",
-            {"development_outcomes_sha256": "DEVELOPMENT_OUTCOMES.jsonl"},
-        ),
-        "development_tuning": validate_stage(
-            development_root / "tuning",
-            development_root / "tuning_validation/VALIDATION.json",
-            "PASS_MISTRAL_DEVELOPMENT_TUNING_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_DEVELOPMENT_TUNING",
-            {
-                "tuning_results_sha256": "TUNING_RESULTS.json",
-                "fit_events_sha256": "FIT_EVENTS.jsonl",
-            },
-        ),
-        "test_prelabel": validate_stage(
-            test_root / "prelabel",
-            test_root / "prelabel_validation/VALIDATION.json",
-            "PASS_MISTRAL_TEST_PRELABEL_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_TEST_PRELABEL_FREEZE",
-            {"prelabel_rows_sha256": "PRELABEL_ROWS.jsonl"},
-        ),
-        "test_action_seal": validate_stage(
-            test_root / "action_seal",
-            test_root / "action_seal_validation/VALIDATION.json",
-            "PASS_MISTRAL_TEST_ACTION_SEAL_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_TEST_ACTION_SEAL",
-            {"action_rows_sha256": "ACTION_ROWS.jsonl"},
-        ),
-        "test_outcomes": validate_stage(
-            test_root / "test_outcomes",
-            test_root / "test_outcomes_validation/VALIDATION.json",
-            "PASS_MISTRAL_TEST_OUTCOMES_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_TEST_OUTCOMES",
-            {"test_outcomes_sha256": "TEST_OUTCOMES.jsonl"},
-        ),
-        "test_analysis": validate_stage(
-            test_root / "analysis",
-            test_root / "analysis_validation/VALIDATION.json",
-            "PASS_MISTRAL_TEST_ANALYSIS_PENDING_INDEPENDENT",
-            "PASS_INDEPENDENT_MISTRAL_TEST_ANALYSIS",
-            {
-                "point_estimates_sha256": "POINT_ESTIMATES.json",
-                "intervals_sha256": "INTERVALS.json",
-                "bootstrap_weights_sha256": "BOOTSTRAP_QUESTION_WEIGHTS.u16le",
-                "bootstrap_draws_sha256": "BOOTSTRAP_DRAWS.jsonl",
-            },
-        ),
-    }
+        stages = {
+            "development_prelabel": validate_stage(
+                development_root / "prelabel",
+                development_root / "prelabel_validation/VALIDATION.json",
+                "PASS_MISTRAL_DEVELOPMENT_PRELABEL_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_DEVELOPMENT_PRELABEL_FREEZE",
+                {"prelabel_rows_sha256": "PRELABEL_ROWS.jsonl"},
+            ),
+            "development_outcomes": validate_stage(
+                development_root / "development_outcomes",
+                development_root / "development_outcomes_validation/VALIDATION.json",
+                "PASS_MISTRAL_DEVELOPMENT_OUTCOMES_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_DEVELOPMENT_OUTCOMES",
+                {"development_outcomes_sha256": "DEVELOPMENT_OUTCOMES.jsonl"},
+            ),
+            "development_tuning": validate_stage(
+                development_root / "tuning",
+                development_root / "tuning_validation/VALIDATION.json",
+                "PASS_MISTRAL_DEVELOPMENT_TUNING_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_DEVELOPMENT_TUNING",
+                {
+                    "tuning_results_sha256": "TUNING_RESULTS.json",
+                    "fit_events_sha256": "FIT_EVENTS.jsonl",
+                },
+            ),
+            "test_prelabel": validate_stage(
+                test_root / "prelabel",
+                test_root / "prelabel_validation/VALIDATION.json",
+                "PASS_MISTRAL_TEST_PRELABEL_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_TEST_PRELABEL_FREEZE",
+                {"prelabel_rows_sha256": "PRELABEL_ROWS.jsonl"},
+            ),
+            "test_action_seal": validate_stage(
+                test_root / "action_seal",
+                test_root / "action_seal_validation/VALIDATION.json",
+                "PASS_MISTRAL_TEST_ACTION_SEAL_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_TEST_ACTION_SEAL",
+                {"action_rows_sha256": "ACTION_ROWS.jsonl"},
+            ),
+            "test_outcomes": validate_stage(
+                test_root / "test_outcomes",
+                test_root / "test_outcomes_validation/VALIDATION.json",
+                "PASS_MISTRAL_TEST_OUTCOMES_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_TEST_OUTCOMES",
+                {"test_outcomes_sha256": "TEST_OUTCOMES.jsonl"},
+            ),
+            "test_analysis": validate_stage(
+                test_root / "analysis",
+                test_root / "analysis_validation/VALIDATION.json",
+                "PASS_MISTRAL_TEST_ANALYSIS_PENDING_INDEPENDENT",
+                "PASS_INDEPENDENT_MISTRAL_TEST_ANALYSIS",
+                {
+                    "point_estimates_sha256": "POINT_ESTIMATES.json",
+                    "intervals_sha256": "INTERVALS.json",
+                    "bootstrap_weights_sha256": "BOOTSTRAP_QUESTION_WEIGHTS.u16le",
+                    "bootstrap_draws_sha256": "BOOTSTRAP_DRAWS.jsonl",
+                },
+            ),
+        }
     development_acceptance = read_json(args.development_client_acceptance.resolve())
     need(
         development_acceptance.get("development_outcomes", {}).get("manifest_sha256")
@@ -635,14 +640,15 @@ def build(args: argparse.Namespace) -> Path:
         == sha256(stages["development_tuning"]["data"]["FIT_EVENTS.jsonl"]),
         "DEVELOPMENT_TUNING_CLIENT_BINDING",
     )
-    client_audit = read_json(args.client_audit.resolve())
-    need(
-        client_audit.get("bindings", {}).get("analysis_validation_sha256")
-        == stages["test_analysis"]["validation_sha256"]
-        and client_audit["bindings"].get("intervals_sha256")
-        == sha256(stages["test_analysis"]["namespace"] / "INTERVALS.json"),
-        "POSTTEST_CLIENT_ANALYSIS_BINDING",
-    )
+    if not getattr(args, 'standard_registry', None):
+        client_audit = read_json(args.client_audit.resolve())
+        need(
+            client_audit.get("bindings", {}).get("analysis_validation_sha256")
+            == stages["test_analysis"]["validation_sha256"]
+            and client_audit["bindings"].get("intervals_sha256")
+            == sha256(stages["test_analysis"]["namespace"] / "INTERVALS.json"),
+            "POSTTEST_CLIENT_ANALYSIS_BINDING",
+        )
 
     sys.path.insert(0, str(ROOT))
     try:
@@ -679,7 +685,11 @@ def build(args: argparse.Namespace) -> Path:
     fit_events = sanitized_identity_hashes(read_jsonl(
         stages["development_tuning"]["data"]["FIT_EVENTS.jsonl"]
     ))
-    failure_ledger = sanitized_failure_ledger(args.failure_index.resolve())
+    if getattr(args, 'standard_registry', None):
+        from scripts.mistral_standard_public_admission import sanitized_failure_ledger as standard_ledger
+        failure_ledger = standard_ledger(args.failure_index.resolve())
+    else:
+        failure_ledger = sanitized_failure_ledger(args.failure_index.resolve())
     all_private_ids = dev_private_ids | test_private_ids
     assert_no_private_id_values(
         [dev_public, test_public, tuning_results, fit_events, failure_ledger],
@@ -792,10 +802,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--development-root", required=True, type=Path)
     parser.add_argument("--development-client-acceptance", required=True, type=Path)
-    parser.add_argument("--test-root", required=True, type=Path)
-    parser.add_argument("--formal-completion", required=True, type=Path)
-    parser.add_argument("--client-audit", required=True, type=Path)
-    parser.add_argument("--interpretation-lock", required=True, type=Path)
+    parser.add_argument("--test-root", type=Path)
+    parser.add_argument("--standard-registry", type=Path)
+    parser.add_argument("--formal-completion", type=Path)
+    parser.add_argument("--client-audit", type=Path)
+    parser.add_argument("--interpretation-lock", type=Path)
     parser.add_argument("--failure-index", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--failure-output", required=True, type=Path)
