@@ -58,5 +58,7 @@ faithfulness, or reduced end-to-end computation.
 
 ID-level separation was checked for the recorded cohorts, but semantic overlap
 and pretrained-model contamination were not audited. Phi evidence terminated
-at a failed semantic validation gate, and the Mistral extension stopped before
-engineering; neither is effect evidence.
+at a failed semantic validation gate. A prospective Mistral extension has
+preparatory engineering and one bounded, invented-input whole-model preflight
+with model load and forwards, but no accepted formal reader-effect result.
+Neither extension supplies cross-reader effect evidence.

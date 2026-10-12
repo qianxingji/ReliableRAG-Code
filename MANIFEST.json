@@ -24,8 +24,8 @@
     },
     {
       "path": "CITATION.cff",
-      "size_bytes": 444,
-      "sha256": "978a7c654873ee32c6f9939a023d09faf910c69643f86376e6e64b28e73b7ffa",
+      "size_bytes": 453,
+      "sha256": "f1e2deea9e3b86e7b66c3a5ed65a2949773cc40dca579de6b463edd841570c4a",
       "class": "documentation_or_aggregate"
     },
     {
@@ -41,9 +41,33 @@
       "class": "documentation_or_aggregate"
     },
     {
+      "path": "LICENSE",
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "LICENSE_SCOPE.md",
+      "size_bytes": 729,
+      "sha256": "313db5ad23bfcb1685b5c7df862b5a8acbdf886f6b2cb29b58f8066e0564e2e5",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5593,
+      "sha256": "4b01b0eccdb770b5d8f14abbd202d7c15b7c77e80bd3210a0ccd75bdbf6dcd4b",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size_bytes": 4906,
+      "sha256": "7186c75204c5289455fbbb38b60f5196c1a6e797827aa1a39b5e6703f6885c01",
+      "class": "documentation_or_aggregate"
+    },
+    {
       "path": "docs/CLAIM_EVIDENCE_SUMMARY.md",
-      "size_bytes": 3150,
-      "sha256": "25ef4c154f27021bdd37508a4258e712eb8c8367730f6545c3c6d35ce84c3d92",
+      "size_bytes": 3314,
+      "sha256": "50886a7b407e37ebe4db98171fb6ad2cdb49e85e022b3b9e9aec4e244c8d8621",
       "class": "documentation_or_aggregate"
     },
     {
@@ -62,18 +86,6 @@
       "path": "docs/REPRODUCIBILITY.md",
       "size_bytes": 3083,
       "sha256": "f9192bfe1a888a560741df4f67e7ae8f31db5a6c3b964ee898d53c77d7233206",
-      "class": "documentation_or_aggregate"
-    },
-    {
-      "path": "LICENSE",
-      "size_bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "class": "documentation_or_aggregate"
-    },
-    {
-      "path": "LICENSE_SCOPE.md",
-      "size_bytes": 729,
-      "sha256": "313db5ad23bfcb1685b5c7df862b5a8acbdf886f6b2cb29b58f8066e0564e2e5",
       "class": "documentation_or_aggregate"
     },
     {
@@ -123,12 +135,6 @@
       "size_bytes": 687,
       "sha256": "b4fa9a83fc4cd3ad35e45474e7743b53fd99a03d1e32262c5d167af3c5a0fffc",
       "class": "project_code"
-    },
-    {
-      "path": "README.md",
-      "size_bytes": 5579,
-      "sha256": "043588f40e90fbf68b01ba14a589227a4843b7df9b3a8b762144b8d3116a3816",
-      "class": "documentation_or_aggregate"
     },
     {
       "path": "requirements-lock.txt",
@@ -321,12 +327,6 @@
       "size_bytes": 5036,
       "sha256": "9ec67feb79e60f4c094ca203ea4cfab7d3d2a66ed4b553197c31534d1516074e",
       "class": "project_code"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "size_bytes": 4906,
-      "sha256": "7186c75204c5289455fbbb38b60f5196c1a6e797827aa1a39b5e6703f6885c01",
-      "class": "documentation_or_aggregate"
     }
   ],
   "excluded": [

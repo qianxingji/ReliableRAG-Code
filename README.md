@@ -1,6 +1,6 @@
 # ReliableRAG
 
-Code and aggregate verification artifacts for **Supervision-Matched Selection of Paired RAG Repairs: An Empirical Study of Accuracy and Damage**.
+Code and aggregate verification artifacts for **Selecting Between Original and Repaired RAG Answers: A Controlled Study of Accuracy and Harmful Replacements**.
 
 ReliableRAG studies a fixed post-generation decision: after the same reader has produced an original answer and a repaired answer, should the system keep the original or switch to the repair? The accepted experiment uses 6,000 question groups, 18,000 traces, three multi-hop QA datasets, three retrievers, one Qwen2.5-3B-Instruct reader, and a fixed global budget of 900 replacements per non-Keep policy.
 
