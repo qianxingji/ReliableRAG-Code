@@ -1,0 +1,14 @@
+{
+  "archive": "MISTRAL_NUMERIC_BUNDLE.tar.gz",
+  "archive_sha256": "36f15db98f00b975837b9e84c2c8d57ba8449b038e4585717175cc9131a47cd8",
+  "archive_size_bytes": 45367677,
+  "cas_q3_status": "NOT_READY",
+  "executed_source_commit": "535944a10b031c6039e176d320dabf0d6eb9ddaf",
+  "files_in_archive": 13,
+  "historical_fit_time_authentication": false,
+  "neural_reexecution": false,
+  "replay_acceptance_sha256": "0aaad9fbfd7e9d520b6f01b9ac3aefea03872fc581f8908b6e46026a7da3f973",
+  "same_host_restored_delivery_replay": "PENDING",
+  "status": "LOCAL_REVIEW_CANDIDATE_NOT_PUBLISHED",
+  "uncompressed_manifest_sha256": "5fbd90f0517c0f33628a814daa1e4ee08ca724fa7ce3b9247735ac11d608e425"
+}

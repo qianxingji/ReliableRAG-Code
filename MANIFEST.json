@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "status": "PUBLIC_QWEN_REPRODUCTION_AND_STANDARD_MISTRAL_REPLAY_CANDIDATE",
+  "status": "LOCAL_QWEN_AND_MISTRAL_NUMERIC_DELIVERY_CANDIDATE_NOT_PUBLISHED",
   "project_license": "Apache-2.0",
   "repository_name": "ReliableRAG-Code",
   "files": [
@@ -30,14 +30,14 @@
     },
     {
       "path": "CODE_AVAILABILITY.md",
-      "size_bytes": 1201,
-      "sha256": "0af935f1e6a7c263f0dc87bc838be583622a39debaa87c1ef37f69d17c575f50",
+      "size_bytes": 2236,
+      "sha256": "c6508347fe424208b9127925918da34f53227b28fc969593a422d45ca7b4522b",
       "class": "documentation_or_aggregate"
     },
     {
       "path": "DATA.md",
-      "size_bytes": 2119,
-      "sha256": "56ef6b1cf421fda449b83b3ff02f445fc8f87d7b4f31517f7f47cfeffd2e9781",
+      "size_bytes": 3154,
+      "sha256": "160d7988b329e432396081600d4227a70369d843e3f549cbbfb39da68c1490fd",
       "class": "documentation_or_aggregate"
     },
     {
@@ -54,8 +54,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 5593,
-      "sha256": "4b01b0eccdb770b5d8f14abbd202d7c15b7c77e80bd3210a0ccd75bdbf6dcd4b",
+      "size_bytes": 6509,
+      "sha256": "60d8fa0d3dde795c5f8a76ede768832f57c3ea4097184301438e8ef2d2e3355b",
       "class": "documentation_or_aggregate"
     },
     {
@@ -77,16 +77,22 @@
       "class": "documentation_or_aggregate"
     },
     {
+      "path": "docs/MISTRAL_DELIVERY_RUNBOOK.md",
+      "size_bytes": 5170,
+      "sha256": "1ddaa62a4f1064a64801a4c64813b8c77f441d06c0bb98207f10aa756b90c16f",
+      "class": "documentation_or_aggregate"
+    },
+    {
       "path": "docs/MISTRAL_REPRODUCIBILITY_CANDIDATE.md",
-      "size_bytes": 3565,
-      "sha256": "38f827b727fc17d053219bd924ee7e47d2d3596521308e7781449b7ed0a68f0e",
+      "size_bytes": 3843,
+      "sha256": "95bbb3bf0fdf11d4bbb65ebe17d58586156b7493f17a963fb5cc0906113a4d5d",
       "class": "documentation_or_aggregate"
     },
     {
       "path": "docs/MISTRAL_STANDARD_ROUTE_RELEASE_CANDIDATE.md",
-      "class": "documentation_or_aggregate",
       "size_bytes": 4596,
-      "sha256": "c4981c789c7d2d44343f57becd1e90fc450d78b489cd8f47641737ca9b4c367f"
+      "sha256": "c4981c789c7d2d44343f57becd1e90fc450d78b489cd8f47641737ca9b4c367f",
+      "class": "documentation_or_aggregate"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
@@ -110,6 +116,18 @@
       "path": "outputs/cas_q2/empirical_analysis_v1/SHA256_MANIFEST.json",
       "size_bytes": 1331,
       "sha256": "498b83e75538032de3711bd6ce190eac049631d8393c875744d83aa0318097f6",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "outputs/mistral_reproduction_v1/DELIVERY_MANIFEST.json",
+      "size_bytes": 682,
+      "sha256": "118881d8c0311fadc0218413997e83cae3d53ce3d3f8563d4dd59910bbecc4e9",
+      "class": "documentation_or_aggregate"
+    },
+    {
+      "path": "outputs/mistral_reproduction_v1/MISTRAL_NUMERIC_BUNDLE.tar.gz",
+      "size_bytes": 45367677,
+      "sha256": "36f15db98f00b975837b9e84c2c8d57ba8449b038e4585717175cc9131a47cd8",
       "class": "documentation_or_aggregate"
     },
     {
@@ -180,9 +198,9 @@
     },
     {
       "path": "scripts/mistral_standard_public_admission.py",
-      "class": "reproduction_code",
       "size_bytes": 13330,
-      "sha256": "25af57111df44d36e208e1fdad98e215c10d10536a05ac2152f086dd4fca4bff"
+      "sha256": "25af57111df44d36e208e1fdad98e215c10d10536a05ac2152f086dd4fca4bff",
+      "class": "reproduction_code"
     },
     {
       "path": "scripts/mistral_test_analysis_math.py",
@@ -330,9 +348,9 @@
     },
     {
       "path": "tests/test_mistral_public_json_comparison.py",
-      "class": "project_code",
       "size_bytes": 835,
-      "sha256": "4e2a7fdbb3b21c017d685f8ec7e56460adeeb4aab4e9386572f900521e218fef"
+      "sha256": "4e2a7fdbb3b21c017d685f8ec7e56460adeeb4aab4e9386572f900521e218fef",
+      "class": "project_code"
     },
     {
       "path": "tests/test_mistral_public_replay_candidate.py",
@@ -342,15 +360,15 @@
     },
     {
       "path": "tests/test_mistral_public_role_bindings.py",
-      "class": "project_code",
       "size_bytes": 2112,
-      "sha256": "6bf46f5da29331e01902a7685d0b33a20ecc3dc75abf8e0f36075b31378eb035"
+      "sha256": "6bf46f5da29331e01902a7685d0b33a20ecc3dc75abf8e0f36075b31378eb035",
+      "class": "project_code"
     },
     {
       "path": "tests/test_mistral_standard_public_admission.py",
-      "class": "reproduction_code",
       "size_bytes": 4256,
-      "sha256": "7653d8139777113ff96a696469176ef51a1443db38161c3ea011a14c0ffefa2f"
+      "sha256": "7653d8139777113ff96a696469176ef51a1443db38161c3ea011a14c0ffefa2f",
+      "class": "reproduction_code"
     },
     {
       "path": "tests/test_public_core.py",

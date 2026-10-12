@@ -2,7 +2,7 @@
 
 Code and aggregate verification artifacts for **Selecting Between Original and Repaired RAG Answers: A Controlled Study of Accuracy and Harmful Replacements**.
 
-ReliableRAG studies a fixed post-generation decision: after the same reader has produced an original answer and a repaired answer, should the system keep the original or switch to the repair? The accepted experiment uses 6,000 question groups, 18,000 traces, three multi-hop QA datasets, three retrievers, one Qwen2.5-3B-Instruct reader, and a fixed global budget of 900 replacements per non-Keep policy.
+ReliableRAG studies a fixed post-generation decision: after the same reader has produced an original answer and a repaired answer, should the system keep the original or switch to the repair? The accepted Qwen2.5-3B-Instruct experiment and prospective Mistral-7B-Instruct-v0.3 extension each use the same known 6,000 question groups, 18,000 traces, three multi-hop QA datasets, three retrievers, and a fixed global budget of 900 replacements per non-Keep policy. Mistral repeats the three-head protocol with reader-specific refitting; it is not a new-question holdout or unchanged-head transfer.
 
 ## What this repository contains
 
@@ -18,9 +18,13 @@ ReliableRAG studies a fixed post-generation decision: after the same reader has 
 - a standard-library verifier that checks 129 reporting statements; and
 - tests that exercise the released code without downloading models or benchmark data.
 
-The only supported joint positive comparison is `HGB_GBV_R` versus `GBV_ONLY_R`. The study does not establish a joint advantage over `HGB_ONLY_R`, advancement of `ROA-FULL`, reader transfer, unseen-domain transfer, a new selector architecture, or an end-to-end deployment claim.
+For Qwen, the only supported joint positive comparison is `HGB_GBV_R` versus `GBV_ONLY_R`. Neither primary Mistral comparison passes its joint rule. Both readers show reduced Damage relative to HGB-only under their separate adjusted families, without establishing EM superiority or non-inferiority. The study does not establish a joint advantage over `HGB_ONLY_R`, advancement of `ROA-FULL`, reader transfer, unseen-domain transfer, a new selector architecture, or an end-to-end deployment claim.
 
-## Full public statistical reproduction
+## Mistral numeric replay candidate
+
+This local review snapshot includes `outputs/mistral_reproduction_v1/MISTRAL_NUMERIC_BUNDLE.tar.gz`. Its export replay reconstructs all 84 development fits, all 18,000 scores/actions, and all 20,000 draws and stored weights exactly. Publication of this snapshot is pending author/institutional review. See [the complete Mistral runbook](docs/MISTRAL_DELIVERY_RUNBOOK.md) for extraction, hashes, exact commands, and scope. The existing Qwen workflow below is unchanged.
+
+## Qwen public statistical reproduction
 
 Python 3.10 or newer is required. The lock file records the exact tested
 non-neural environment.

@@ -1,3 +1,5 @@
+> Historical preparation document. The obsolete unified/V5 build route below remains documented for provenance; the accepted standard-route delivery uses `MISTRAL_STANDARD_ROUTE_RELEASE_CANDIDATE.md` and `MISTRAL_DELIVERY_RUNBOOK.md`. Do not fabricate a V5 completion receipt.
+
 # Prospective Mistral second-reader reproduction
 
 This branch contains the result-independent public replay code prepared before the Mistral development experiment completed. It is not evidence that Mistral has passed development acceptance or formal confirmation, and it does not change the current Qwen-based paper claims.

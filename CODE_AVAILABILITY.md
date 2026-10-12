@@ -18,3 +18,9 @@ estimators, and private forensic evidence. It therefore does not reproduce the
 complete neural execution from raw data.
 Exact third-party model revisions and access boundaries are documented in
 `THIRD_PARTY_NOTICES.md` and `docs/REPRODUCIBILITY.md`.
+
+## Mistral extension: local release candidate
+
+The review snapshot additionally contains the compressed text-free Mistral bundle and its original exact recursive manifest. It provides 13,500 development rows with explicit grouped CV folds, 18,000 formal numeric traces, sanitized selected/C1 parameter records, 168 fitting events representing 84 actual refits, and complete 20,000-draw analysis/weight storage. Every score, action, point estimate, interval and stored draw/weight file matches the accepted scientific execution. Only anonymous identity annotations are rebound; no scientific parameters or calculations are changed.
+
+The bundle includes a redacted 359-entry failure/supersession/diagnostic ledger; two missing original inventory-tool cache snapshots remain explicit. This count is not the number of failed scientific experiments. Historical fit-time evidence gaps remain. This is a local candidate pending publication review, not a claim that the new snapshot is already online. See `docs/MISTRAL_DELIVERY_RUNBOOK.md`.
