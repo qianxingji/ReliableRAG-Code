@@ -23,11 +23,11 @@ not needed for this numeric replay.
 
 ## Reproduce from this snapshot
 
-Use Python 3.10 and the exact tested versions in `requirements-lock.txt`. From the
+Use Python 3.10 and the actual Mistral versions in `requirements-mistral-lock.txt`. From the
 repository root, in a new virtual environment:
 
 ```sh
-python -m pip install -r requirements-lock.txt
+python -m pip install -r requirements-mistral-lock.txt
 python -m pip install --no-deps -e .
 python scripts/verify_repository.py
 python -m tarfile -e outputs/mistral_reproduction_v1/MISTRAL_NUMERIC_BUNDLE.tar.gz reproduced/mistral_v1
@@ -92,3 +92,9 @@ gaps remain; this prospective replay cannot repair them.
 
 Actual publication and final manuscript approval remain pending separate author
 and institutional review. CAS Q3 STATUS: NOT READY.
+
+## Completed delivery restoration
+
+A separate process restored the full code archive bound to commit `af0848754083471de97274486feffcd579eba891` into a new empty directory, checked all13 extracted numeric files, passed the318-check repository verifier and replayed all84 fits/18000 scores-actions/20000 draws with real exit0 and empty stderr. The code archive SHA-256 is `2bd8829a10d030bb032146e064775772b65e157b17abd2df9bb8b0f9900783fe`. This was a separate process on the same Windows host using the existing numerical runtime, not a newly installed environment or other-host certification.
+
+The original Qwen lock file has joblib1.6.0 and threadpoolctl3.7.0; actual Mistral execution used joblib1.5.3 and threadpoolctl3.6.0. Its separate lock file records that distinction. A fresh-environment installation/replay is a further delivery check and must not be called passed before its actual terminal. Scientific core and replay code bytes are unchanged from the accepted snapshot.

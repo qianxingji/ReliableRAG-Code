@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/MISTRAL_DELIVERY_RUNBOOK.md",
-      "size_bytes": 5170,
-      "sha256": "1ddaa62a4f1064a64801a4c64813b8c77f441d06c0bb98207f10aa756b90c16f",
+      "size_bytes": 6171,
+      "sha256": "94c7b2580d23c5f7a4f7260da56285a31383ca9a780c249e43262ace77015321",
       "class": "documentation_or_aggregate"
     },
     {
@@ -120,8 +120,8 @@
     },
     {
       "path": "outputs/mistral_reproduction_v1/DELIVERY_MANIFEST.json",
-      "size_bytes": 682,
-      "sha256": "118881d8c0311fadc0218413997e83cae3d53ce3d3f8563d4dd59910bbecc4e9",
+      "size_bytes": 926,
+      "sha256": "34641f3222a1892d2eef34bad726dfb6002bd91e4590892f86177779a7d3eb01",
       "class": "documentation_or_aggregate"
     },
     {
@@ -165,6 +165,12 @@
       "size_bytes": 101,
       "sha256": "30428208ea3a9b7c8ffd75c19a26d3ce9da7be4c73af8a68fa35d50b1654121c",
       "class": "project_code"
+    },
+    {
+      "path": "requirements-mistral-lock.txt",
+      "size_bytes": 101,
+      "sha256": "0b34079906825655ad14c89cc5da6b0b98bead7dad88ea7e32c5e398d685b15a",
+      "class": "documentation_or_aggregate"
     },
     {
       "path": "requirements.txt",
