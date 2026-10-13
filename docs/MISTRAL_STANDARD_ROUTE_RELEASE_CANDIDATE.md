@@ -45,8 +45,11 @@ scientific failure evidence cannot use this narrowly scoped exception.
 
 All source/runtime/output failures and old records remain preserved. Building and
 replaying this local candidate does not publish it or grant Submission Ready status.
-The manuscript/public snapshot will be updated only after successful actual replay;
-final author/institutional approval and release review remain separate.
+The full replay and separate fresh-environment verification have been completed;
+see MISTRAL_DELIVERY_RUNBOOK.md for the accepted source and numerical hashes.
+This document preserves the exporter preparation and failure history. Final
+manuscript author approval remains a separate pending step; code/numeric
+availability does not certify Submission Ready status.
 
 
 ## Anonymous model-role metadata recovery

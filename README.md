@@ -20,9 +20,21 @@ ReliableRAG studies a fixed post-generation decision: after the same reader has 
 
 For Qwen, the only supported joint positive comparison is `HGB_GBV_R` versus `GBV_ONLY_R`. Neither primary Mistral comparison passes its joint rule. Both readers show reduced Damage relative to HGB-only under their separate adjusted families, without establishing EM superiority or non-inferiority. The study does not establish a joint advantage over `HGB_ONLY_R`, advancement of `ROA-FULL`, reader transfer, unseen-domain transfer, a new selector architecture, or an end-to-end deployment claim.
 
-## Mistral numeric replay candidate
+## Mistral numeric reproduction
 
-This local review snapshot includes `outputs/mistral_reproduction_v1/MISTRAL_NUMERIC_BUNDLE.tar.gz`. Its export replay reconstructs all 84 development fits, all 18,000 scores/actions, and all 20,000 draws and stored weights exactly. Publication of this snapshot is pending author/institutional review. See [the complete Mistral runbook](docs/MISTRAL_DELIVERY_RUNBOOK.md) for extraction, hashes, exact commands, and scope. The existing Qwen workflow below is unchanged.
+This snapshot includes the [Mistral numeric bundle](outputs/mistral_reproduction_v1/MISTRAL_NUMERIC_BUNDLE.tar.gz) (45,367,677 bytes; SHA-256 `36f15db98f00b975837b9e84c2c8d57ba8449b038e4585717175cc9131a47cd8`). Full numeric replay reconstructs all 84 development fits, all 18,000 scores/actions, and all 20,000 draws and stored weights exactly. See [the complete Mistral runbook](docs/MISTRAL_DELIVERY_RUNBOOK.md) for extraction, hashes, exact commands, and scope. The existing Qwen workflow below is unchanged.
+
+Use Python 3.10 in a new virtual environment, from the repository root:
+
+```sh
+python -m pip install -r requirements-mistral-lock.txt
+python -m pip install --no-deps -e .
+python scripts/verify_repository.py
+python -m tarfile -e outputs/mistral_reproduction_v1/MISTRAL_NUMERIC_BUNDLE.tar.gz reproduced/mistral_v1
+python scripts/replay_mistral_public_all.py --bundle reproduced/mistral_v1
+```
+
+Extract into a new empty destination. Successful complete replay requires exit code zero and `PASS_COMPLETE_PUBLIC_MISTRAL_NUMERIC_REPLAY`. The original execution receipt records publication status at its execution date; it is preserved as historical evidence. Code/numeric availability does not imply final author approval of the manuscript or Submission Ready status.
 
 ## Qwen public statistical reproduction
 

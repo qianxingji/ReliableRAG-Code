@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "status": "LOCAL_QWEN_AND_MISTRAL_NUMERIC_DELIVERY_CANDIDATE_NOT_PUBLISHED",
+  "status": "QWEN_AND_MISTRAL_NUMERIC_RELEASE_SNAPSHOT",
   "project_license": "Apache-2.0",
   "repository_name": "ReliableRAG-Code",
   "files": [
@@ -30,14 +30,14 @@
     },
     {
       "path": "CODE_AVAILABILITY.md",
-      "size_bytes": 2236,
-      "sha256": "c6508347fe424208b9127925918da34f53227b28fc969593a422d45ca7b4522b",
+      "size_bytes": 2252,
+      "sha256": "eb42014f4e783614e78afad61369b1b10617f00613013e1f042cc87222402167",
       "class": "documentation_or_aggregate"
     },
     {
       "path": "DATA.md",
-      "size_bytes": 3286,
-      "sha256": "6c5140f706e2103d921c2e1d4fe4e234aa26f2f8c7689f78adaf916ba34267c9",
+      "size_bytes": 3302,
+      "sha256": "9a25b256b4b1e036f85bb51bb9b927a0e834ed7b7fd5ac9539194035911aa136",
       "class": "documentation_or_aggregate"
     },
     {
@@ -54,8 +54,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6509,
-      "sha256": "60d8fa0d3dde795c5f8a76ede768832f57c3ea4097184301438e8ef2d2e3355b",
+      "size_bytes": 7311,
+      "sha256": "ca3f59550043e8eb1b9f71deba6228bd33b4a2bb6dfb336391486cf6adfa6c95",
       "class": "documentation_or_aggregate"
     },
     {
@@ -66,8 +66,8 @@
     },
     {
       "path": "docs/CLAIM_EVIDENCE_SUMMARY.md",
-      "size_bytes": 5769,
-      "sha256": "5a3041a7eea317ea8a73776450498332b966b5670cbd1e95e70f76b1ae0f0eba",
+      "size_bytes": 5848,
+      "sha256": "a269902d39ed9481028bdce6d314f21c72d26654eaeac798c015755cab43c427",
       "class": "documentation_or_aggregate"
     },
     {
@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/MISTRAL_DELIVERY_RUNBOOK.md",
-      "size_bytes": 6913,
-      "sha256": "5ef05ab8b0b25dc229ada4aaac4a61d564fde55dac45d6f34a063db8987c8dbf",
+      "size_bytes": 7148,
+      "sha256": "f71884926b37dd4b90b6dc99498e0d25571d2ab08a6caa1001366bf3bc36edce",
       "class": "documentation_or_aggregate"
     },
     {
@@ -90,8 +90,8 @@
     },
     {
       "path": "docs/MISTRAL_STANDARD_ROUTE_RELEASE_CANDIDATE.md",
-      "size_bytes": 4596,
-      "sha256": "c4981c789c7d2d44343f57becd1e90fc450d78b489cd8f47641737ca9b4c367f",
+      "size_bytes": 4803,
+      "sha256": "9256f18a1f5c58088c1b8dca4353f522335728f7054e9a8af7c5b102608cd5a5",
       "class": "documentation_or_aggregate"
     },
     {

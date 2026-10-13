@@ -1,6 +1,6 @@
-# Mistral exact numeric replay: review snapshot
+# Mistral exact numeric replay
 
-This is a local release candidate, not an assertion that it is already published.
+This snapshot contains the text-free numerical companion and complete replay entry.
 The accepted experiment and exporter source are preserved. Numerical reproducibility
 does not establish a positive scientific result or Submission Ready status.
 
@@ -90,8 +90,11 @@ These are not restored original bytes. The count includes diagnostics and
 supersessions, not359 failed experiments. Original historical fit-time provenance
 gaps remain; this prospective replay cannot repair them.
 
-Actual publication and final manuscript approval remain pending separate author
-and institutional review. CAS Q3 STATUS: NOT READY.
+Code/numeric availability is separate from final manuscript author approval, which
+remains pending. Institutional review requirements have not been established for
+this code release; no completed institutional approval is claimed. The historical
+execution receipt retains its original publication-status field, describing the
+state at that execution date. CAS Q3 STATUS: NOT READY.
 
 ## Completed delivery restoration
 
